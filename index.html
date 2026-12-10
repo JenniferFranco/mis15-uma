@@ -359,7 +359,6 @@ input:focus,textarea:focus{outline:3px solid #A9CCE3;border-color:var(--ink)}
         <label><input type="radio" name="va" value="no"><span>No puedo ir</span></label>
       </div>
       <label>Nombre y apellido<input id="fn" autocomplete="name" placeholder="Familia Pérez"></label>
-      <label id="cantL">¿Cuántos son?<input id="fc" type="number" min="1" max="15" value="1" inputmode="numeric"></label>
       <label id="songL">La canción que no puede faltar<input id="fs" placeholder="Tema y artista"></label>
       <label>Un mensaje para Uma (opcional)<textarea id="fm" rows="2"></textarea></label>
       <div class="err" id="fe" role="alert"></div>
@@ -567,11 +566,11 @@ $('gmaps').href='https://www.google.com/maps/search/?api=1&query='+q;
 
 /* ---------- Confirmación por WhatsApp ---------- */
 const fr=$('fr');
-fr.addEventListener('change',()=>{const no=fr.va.value==='no';['cantL','songL'].forEach(id=>$(id).style.display=no?'none':'')});
+fr.addEventListener('change',()=>{const no=fr.va.value==='no';['songL'].forEach(id=>$(id).style.display=no?'none':'')});
 fr.addEventListener('submit',e=>{e.preventDefault();
   const n=$('fn').value.trim(); if(!n){$('fe').textContent='Escribí tu nombre para confirmar.';$('fn').focus();return}
   $('fe').textContent=''; const va=fr.va.value==='si';
-  let t=va?`¡Hola Romina! Confirmo asistencia a los 15 de Uma 🦋\n• Nombre: ${n}\n• Somos: ${$('fc').value}`:`¡Hola Romina! Soy ${n}. Lamentablemente no voy a poder ir a los 15 de Uma.`;
+  let t=va?`¡Hola Romina! Confirmo asistencia a los 15 de Uma 🦋\n• Nombre: ${n}`:`¡Hola Romina! Soy ${n}. Lamentablemente no voy a poder ir a los 15 de Uma.`;
   if(va&&$('fs').value.trim()) t+=`\n• Canción: ${$('fs').value.trim()}`;
   if($('fm').value.trim()) t+=`\n• Mensaje para Uma: ${$('fm').value.trim()}`;
   window.open(`https://wa.me/${TEL_ROMINA}?text=${encodeURIComponent(t)}`,'_blank');});
