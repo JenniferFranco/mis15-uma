@@ -314,7 +314,7 @@ body{margin:0;background:var(--mid);color:#F6EEDD;font:20px/1.55 'Cormorant Gara
     <h2 class="ti" style="margin-top:10px">Tu presencia es el mejor regalo</h2>
     <p style="margin:0;color:var(--mu)">Si además querés hacerme un obsequio, te dejo mi alias.</p>
     <div class="tag">
-      <p style="font:600 clamp(24px,6vw,30px) 'Cinzel',serif;margin:0;letter-spacing:.04em">umaceleste</p>
+      <p style="font:600 clamp(20px,5.5vw,30px) 'Cinzel',serif;margin:0;letter-spacing:.02em;overflow-wrap:anywhere">umacelestegonzalez</p>
       <p style="margin:0 0 12px;color:#56617F;font-size:17px">A nombre de Uma Celeste González</p>
       <button class="btn" id="cp" style="color:var(--ink)">Copiar alias</button>
     </div>
@@ -557,7 +557,7 @@ $('sw').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)re
 });
 
 /* ---------- Alias ---------- */
-$('cp').addEventListener('click',async e=>{const b=e.currentTarget;try{await navigator.clipboard.writeText('umaceleste');b.textContent='¡Alias copiado!'}catch(_){b.textContent='Alias: umaceleste'}setTimeout(()=>b.textContent='Copiar alias',2500)});
+$('cp').addEventListener('click',async e=>{const b=e.currentTarget;try{await navigator.clipboard.writeText('umacelestegonzalez');b.textContent='¡Alias copiado!'}catch(_){b.textContent='Alias: umacelestegonzalez'}setTimeout(()=>b.textContent='Copiar alias',2500)});
 
 /* ---------- Calendario y mapas ---------- */
 const q=encodeURIComponent(LUGAR);
